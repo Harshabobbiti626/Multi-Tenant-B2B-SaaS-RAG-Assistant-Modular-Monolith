@@ -1,0 +1,9 @@
+spring:
+  config:
+    activate:
+      on-profile: dev
+
+logging:
+  level:
+    com.enterprise.saas: DEBUG
+    org.springframework.security: INFO
