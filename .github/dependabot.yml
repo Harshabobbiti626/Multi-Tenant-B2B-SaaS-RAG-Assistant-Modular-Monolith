@@ -3,46 +3,11 @@ updates:
   - package-ecosystem: "maven"
     directory: "/backend"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-    groups:
-      spring-framework:
-        patterns:
-          - "org.springframework*"
-      dependencies:
-        patterns:
-          - "*"
-    ignore:
-      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "org.springframework.ai:spring-ai-bom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "org.apache.tika:*"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "io.minio:minio"
-        update-types: ["version-update:semver-major"]
+      interval: "monthly"
+    open-pull-requests-limit: 0
 
   - package-ecosystem: "npm"
     directory: "/frontend"
     schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-    groups:
-      frontend-dependencies:
-        patterns:
-          - "*"
-    ignore:
-      - dependency-name: "vite"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "typescript"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "react-dom"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "tailwindcss"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "tailwind-merge"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "@types/node"
-        update-types: ["version-update:semver-major"]
+      interval: "monthly"
+    open-pull-requests-limit: 0
