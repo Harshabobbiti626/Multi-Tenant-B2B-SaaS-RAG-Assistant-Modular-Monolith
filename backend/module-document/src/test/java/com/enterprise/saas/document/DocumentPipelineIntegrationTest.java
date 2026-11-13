@@ -37,8 +37,7 @@ class DocumentPipelineIntegrationTest {
                 doc.getFileKey(),
                 doc.getMimeType(),
                 doc.getTitle(),
-                0
-        );
+                0);
 
         assertThat(msg.documentId()).isEqualTo(documentId);
         assertThat(msg.tenantId()).isEqualTo(tenantId);

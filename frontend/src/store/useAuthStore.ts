@@ -10,29 +10,56 @@ interface AuthState {
   logout: () => void;
 }
 
+const getStorageItem = (key: string): string | null => {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+};
+
+const setStorageItem = (key: string, value: string): void => {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch {}
+  }
+};
+
+const removeStorageItem = (key: string): void => {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {}
+  }
+};
+
 export const useAuthStore = create<AuthState>((set) => ({
-  token: localStorage.getItem('saas_token'),
-  user: JSON.parse(localStorage.getItem('saas_user') || 'null'),
-  tenant: JSON.parse(localStorage.getItem('saas_tenant') || 'null'),
+  token: getStorageItem('saas_token'),
+  user: JSON.parse(getStorageItem('saas_user') || 'null'),
+  tenant: JSON.parse(getStorageItem('saas_tenant') || 'null'),
 
   setAuth: (token, user, tenant) => {
-    localStorage.setItem('saas_token', token);
-    localStorage.setItem('saas_user', JSON.stringify(user));
+    setStorageItem('saas_token', token);
+    setStorageItem('saas_user', JSON.stringify(user));
     if (tenant) {
-      localStorage.setItem('saas_tenant', JSON.stringify(tenant));
+      setStorageItem('saas_tenant', JSON.stringify(tenant));
     }
     set({ token, user, tenant: tenant || null });
   },
 
   setTenant: (tenant) => {
-    localStorage.setItem('saas_tenant', JSON.stringify(tenant));
+    setStorageItem('saas_tenant', JSON.stringify(tenant));
     set({ tenant });
   },
 
   logout: () => {
-    localStorage.removeItem('saas_token');
-    localStorage.removeItem('saas_user');
-    localStorage.removeItem('saas_tenant');
+    removeStorageItem('saas_token');
+    removeStorageItem('saas_user');
+    removeStorageItem('saas_tenant');
     set({ token: null, user: null, tenant: null });
   },
 }));

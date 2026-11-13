@@ -67,8 +67,7 @@ class RagServiceUnitTest {
         when(rateLimiter.allowQuery(tenantId)).thenReturn(true);
 
         when(sessionRepository.save(any(ChatSession.class))).thenReturn(
-                ChatSession.builder().id(sessionId).tenantId(tenantId).userId(userId).title("Policy Query").build()
-        );
+                ChatSession.builder().id(sessionId).tenantId(tenantId).userId(userId).title("Policy Query").build());
 
         HybridSearchResult chunk = new HybridSearchResult(
                 UUID.randomUUID(),
@@ -76,15 +75,13 @@ class RagServiceUnitTest {
                 "Employee Handbook",
                 1,
                 "Meals during travel are reimbursed up to $75 daily.",
-                0.92
-        );
+                0.92);
         when(searchRepository.searchRelevantChunks(eq(tenantId), any(), eq(5)))
                 .thenReturn(List.of(chunk));
 
         ChatQueryResponse response = ragService.executeChat(
                 new ChatQueryRequest(sessionId, "What is the travel meal limit?"),
-                userId
-        );
+                userId);
 
         assertThat(response).isNotNull();
         assertThat(response.citations()).hasSize(1);

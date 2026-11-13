@@ -56,4 +56,5 @@ data/
 minio-data/
 postgres-data/
 redis-data/
+.agents/scripts/
 

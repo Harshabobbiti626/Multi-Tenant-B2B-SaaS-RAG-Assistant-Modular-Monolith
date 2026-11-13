@@ -38,3 +38,4 @@ describe('AuthStore and Tenant Session', () => {
     expect(updated.tenant?.name).toBe('Acme Corporation');
   });
 });
+
