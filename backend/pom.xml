@@ -37,7 +37,7 @@
         <pgvector.version>0.1.6</pgvector.version>
         <minio.version>8.5.12</minio.version>
         <tika.version>2.9.2</tika.version>
-        <jjwt.version>0.12.6</jjwt.version>
+        <jjwt.version>0.13.0</jjwt.version>
         <springdoc.version>2.6.0</springdoc.version>
     </properties>
 
