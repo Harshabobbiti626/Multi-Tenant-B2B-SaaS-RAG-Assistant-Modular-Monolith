@@ -47,10 +47,11 @@ jobs:
       - name: Install dependencies
         run: |
           cd frontend
-          npm ci
+          npm install
 
-      - name: Run TypeScript typecheck & Lint
+      - name: Run TypeScript typecheck, tests & build
         run: |
           cd frontend
           npm run typecheck
+          npm run test
           npm run build
