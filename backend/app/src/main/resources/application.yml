@@ -19,6 +19,12 @@ spring:
       minimum-idle: 5
       connection-timeout: 30000
 
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    schemas: app
+    locations: classpath:db/migration
+
   jpa:
     open-in-view: false
     hibernate:
@@ -27,7 +33,7 @@ spring:
       hibernate:
         default_schema: app
         dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true
+        format_sql: false
 
   data:
     redis:
@@ -66,8 +72,10 @@ server:
 
 app:
   security:
+    cors:
+      allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173}
     jwt:
-      secret: "enterpriseSuperSecretKeyForMultiTenantB2BSaaSRagAssistantModularMonolithMustBe256BitsLong"
+      secret: ${JWT_SECRET:enterpriseSuperSecretKeyForMultiTenantB2BSaaSRagAssistantModularMonolithMustBe256BitsLong}
       expiration-ms: 86400000 # 24 hours
   minio:
     endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
@@ -87,4 +95,12 @@ management:
   endpoints:
     web:
       exposure:
-        include: health,info,metrics
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+      probes:
+        enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}

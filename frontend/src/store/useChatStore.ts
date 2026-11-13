@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { ChatMessage, Citation } from '../types';
+import { apiUrl } from '../lib/api';
 
 interface ChatState {
   messages: ChatMessage[];
@@ -45,7 +46,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
     }));
 
     try {
-      const response = await fetch('/api/v1/chat/stream', {
+      const response = await fetch(apiUrl('/api/v1/chat/stream'), {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

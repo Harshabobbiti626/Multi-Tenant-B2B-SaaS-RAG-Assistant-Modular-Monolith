@@ -1,0 +1,38 @@
+# ============================================================================
+# Production Spring Profile Configuration (application-prod.yml)
+# ============================================================================
+spring:
+  profiles:
+    active: prod
+
+  datasource:
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 10
+      connection-timeout: 20000
+      max-lifetime: 1800000 # 30 minutes
+      leak-detection-threshold: 60000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # Enforce zero automatic schema mutations in production
+    properties:
+      hibernate:
+        format_sql: false
+        show_sql: false
+
+  flyway:
+    enabled: true
+    baseline-on-migrate: false
+    clean-disabled: true # Never allow flyway clean in production
+    validate-on-migrate: true
+
+logging:
+  level:
+    root: INFO
+    com.enterprise.saas: INFO
+    org.springframework.web: WARN
+    org.hibernate: WARN
+    org.postgresql: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [Tenant:%X{tenantId:-SYSTEM}] %logger{36} - %msg%n"
