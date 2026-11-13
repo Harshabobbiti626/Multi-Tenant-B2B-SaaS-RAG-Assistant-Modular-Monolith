@@ -6,15 +6,9 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public record CreateTenantRequest(
-    @NotBlank(message = "Tenant name is required")
-    @Size(min = 2, max = 128, message = "Name must be between 2 and 128 characters")
-    String name,
+        @NotBlank(message = "Tenant name is required") @Size(min = 2, max = 128, message = "Name must be between 2 and 128 characters") String name,
 
-    @NotBlank(message = "Tenant slug is required")
-    @Pattern(regexp = "^[a-z0-9-]+$", message = "Slug must contain only lowercase letters, numbers, and hyphens")
-    @Size(min = 3, max = 64, message = "Slug must be between 3 and 64 characters")
-    String slug,
+        @NotBlank(message = "Tenant slug is required") @Pattern(regexp = "^[a-z0-9-]+$", message = "Slug must contain only lowercase letters, numbers, and hyphens") @Size(min = 3, max = 64, message = "Slug must be between 3 and 64 characters") String slug,
 
-    TenantTier tier
-) {}
-
+        TenantTier tier) {
+}
