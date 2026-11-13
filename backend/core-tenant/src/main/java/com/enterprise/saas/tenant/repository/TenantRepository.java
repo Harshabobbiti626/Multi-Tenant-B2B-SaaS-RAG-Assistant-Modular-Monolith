@@ -21,3 +21,4 @@ public interface TenantRepository extends JpaRepository<Tenant, UUID> {
     @Query("UPDATE Tenant t SET t.currentStorageBytes = t.currentStorageBytes + :bytesDelta WHERE t.id = :tenantId")
     void updateStorageUsage(@Param("tenantId") UUID tenantId, @Param("bytesDelta") long bytesDelta);
 }
+

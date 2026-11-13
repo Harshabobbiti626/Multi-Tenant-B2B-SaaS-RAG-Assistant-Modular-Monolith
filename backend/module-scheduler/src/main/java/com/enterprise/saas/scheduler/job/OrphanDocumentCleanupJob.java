@@ -49,3 +49,4 @@ public class OrphanDocumentCleanupJob implements Job {
         log.info("OrphanDocumentCleanupJob finished. Recovered {} stuck documents.", recovered);
     }
 }
+

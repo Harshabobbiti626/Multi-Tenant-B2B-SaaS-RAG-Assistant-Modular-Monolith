@@ -10,3 +10,4 @@ public record UploadDocumentResponse(
     DocumentStatus status,
     String message
 ) {}
+

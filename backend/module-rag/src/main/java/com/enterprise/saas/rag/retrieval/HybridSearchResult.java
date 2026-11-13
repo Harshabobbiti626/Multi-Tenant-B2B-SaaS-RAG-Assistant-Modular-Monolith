@@ -10,3 +10,4 @@ public record HybridSearchResult(
     String content,
     Double score
 ) {}
+

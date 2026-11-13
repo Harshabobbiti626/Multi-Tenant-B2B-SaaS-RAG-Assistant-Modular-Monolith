@@ -11,3 +11,4 @@ public record DocumentIngestMessage(
     String title,
     int retryCount
 ) implements Serializable {}
+

@@ -26,3 +26,4 @@ public class TenantTaskDecorator implements TaskDecorator {
         };
     }
 }
+

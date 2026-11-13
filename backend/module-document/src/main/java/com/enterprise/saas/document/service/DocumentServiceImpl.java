@@ -143,3 +143,4 @@ public class DocumentServiceImpl implements DocumentService {
         log.info("Deleted document id={} for tenantId={}", documentId, tenantId);
     }
 }
+

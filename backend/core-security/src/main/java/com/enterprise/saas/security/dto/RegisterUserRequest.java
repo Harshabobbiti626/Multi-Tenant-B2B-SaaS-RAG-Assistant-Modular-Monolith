@@ -25,3 +25,4 @@ public record RegisterUserRequest(
 
     UserRole role
 ) {}
+

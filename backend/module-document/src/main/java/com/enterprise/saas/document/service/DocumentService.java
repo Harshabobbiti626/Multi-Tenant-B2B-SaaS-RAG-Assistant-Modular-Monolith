@@ -13,3 +13,4 @@ public interface DocumentService {
     DocumentDto getDocument(UUID documentId);
     void deleteDocument(UUID documentId);
 }
+

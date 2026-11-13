@@ -16,3 +16,4 @@ public enum TenantTier {
         this.queriesPerHour = queriesPerHour;
     }
 }
+

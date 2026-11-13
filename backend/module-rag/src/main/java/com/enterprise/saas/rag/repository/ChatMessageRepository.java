@@ -14,3 +14,4 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, UUID> 
 
     void deleteAllBySessionIdAndTenantId(UUID sessionId, UUID tenantId);
 }
+

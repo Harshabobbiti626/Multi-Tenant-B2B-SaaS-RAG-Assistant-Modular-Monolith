@@ -38,3 +38,4 @@ class DocumentChunkerTest {
         assertThat(chunks.get(1).index()).isEqualTo(1);
     }
 }
+

@@ -14,3 +14,4 @@ public interface DocumentChunkRepository extends JpaRepository<DocumentChunk, UU
 
     void deleteAllByTenantIdAndDocumentId(UUID tenantId, UUID documentId);
 }
+

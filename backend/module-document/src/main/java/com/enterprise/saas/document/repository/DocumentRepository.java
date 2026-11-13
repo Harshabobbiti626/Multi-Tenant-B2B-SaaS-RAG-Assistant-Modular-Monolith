@@ -17,3 +17,4 @@ public interface DocumentRepository extends JpaRepository<Document, UUID> {
 
     boolean existsByTenantIdAndChecksumSha256(UUID tenantId, String checksumSha256);
 }
+

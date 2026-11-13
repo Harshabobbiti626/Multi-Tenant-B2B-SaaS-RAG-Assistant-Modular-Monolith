@@ -8,3 +8,4 @@ public interface AuthService {
     AuthResponse login(AuthRequest request);
     AuthResponse register(RegisterUserRequest request);
 }
+

@@ -9,3 +9,4 @@ CREATE SCHEMA IF NOT EXISTS app;
 -- Ensure vector extension is accessible
 GRANT ALL ON SCHEMA public TO postgres;
 GRANT ALL ON SCHEMA app TO postgres;
+

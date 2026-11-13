@@ -18,3 +18,4 @@ Closes #<!-- Issue Number -->
 - [ ] **Security & RBAC**: Method-level security annotations (@PreAuthorize) verified for appropriate roles.
 - [ ] **Automated Tests**: Unit and integration tests added and passing locally.
 - [ ] **Zero Regressions**: No broken existing contracts or unhandled exceptions.
+

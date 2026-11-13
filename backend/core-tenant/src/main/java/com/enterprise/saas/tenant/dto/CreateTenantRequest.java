@@ -17,3 +17,4 @@ public record CreateTenantRequest(
 
     TenantTier tier
 ) {}
+

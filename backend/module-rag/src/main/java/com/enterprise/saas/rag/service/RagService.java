@@ -10,3 +10,4 @@ public interface RagService {
     ChatQueryResponse executeChat(ChatQueryRequest request, UUID userId);
     void streamChat(ChatQueryRequest request, UUID userId, SseEmitter emitter);
 }
+

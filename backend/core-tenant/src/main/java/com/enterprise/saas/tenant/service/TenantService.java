@@ -12,3 +12,4 @@ public interface TenantService {
     void validateStorageCapacity(UUID tenantId, long additionalBytes);
     void recordStorageUsage(UUID tenantId, long bytesDelta);
 }
+

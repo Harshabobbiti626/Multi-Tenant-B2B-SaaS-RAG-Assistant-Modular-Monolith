@@ -16,3 +16,4 @@ public record ChatQueryResponse(
         String snippet
     ) {}
 }
+

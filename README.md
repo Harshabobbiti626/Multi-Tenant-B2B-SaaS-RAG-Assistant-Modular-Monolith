@@ -1,4 +1,5 @@
 # Enterprise Multi-Tenant B2B SaaS Workflow & RAG Assistant
+
 ### Production-Grade Modular Monolith Architecture
 
 [![CI Quality Gate](https://github.com/Harshabobbiti626/Multi-Tenant-B2B-SaaS-RAG-Assistant-Modular-Monolith/actions/workflows/ci.yml/badge.svg)](https://github.com/Harshabobbiti626/Multi-Tenant-B2B-SaaS-RAG-Assistant-Modular-Monolith/actions/workflows/ci.yml)
@@ -14,13 +15,13 @@
 
 Enterprise organizations requiring AI assistance face critical security, performance, and compliance challenges when querying corporate knowledge bases:
 
-| Challenge | Before (Baseline / Ad-Hoc Implementations) | After (This Enterprise Platform) |
-| :--- | :--- | :--- |
-| **Data Isolation** | Shared vector stores without tenant segregation risk cross-tenant data leaks and compliance violations. | **Strict Tenant Isolation**: Dynamic tenant resolution from JWT claims, PostgreSQL Row-Level Security (RLS), and tenant-scoped composite indexes. |
-| **Ingestion Latency** | Synchronous PDF parsing locks HTTP server threads and leads to timeout failures on files > 10MB. | **Asynchronous Staged Pipeline**: Direct upload to MinIO S3, non-blocking ingestion queued via RabbitMQ with Dead Letter Queue (DLQ) retry semantics. |
-| **Search Precision** | Dense vector search alone struggles with domain acronyms, invoice numbers, and error codes. | **Hybrid RRF Search**: Lexical full-text search combined with pgvector cosine distance, filtered strictly by tenant ID. |
-| **User Experience** | Users wait 10+ seconds for batch LLM responses, leading to perceived system freezing. | **Real-Time SSE Streaming**: Token-by-token streaming via Server-Sent Events with heartbeat ping frames and auto-reconnection. |
-| **Cost Control** | Runaway tenant queries exhaust corporate OpenAI token quotas. | **Redis Token-Bucket Rate Limiter**: Enforces quota and rate limits per tenant subscription tier. |
+| Challenge             | Before (Baseline / Ad-Hoc Implementations)                                                              | After (This Enterprise Platform)                                                                                                                      |
+| :-------------------- | :------------------------------------------------------------------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Data Isolation**    | Shared vector stores without tenant segregation risk cross-tenant data leaks and compliance violations. | **Strict Tenant Isolation**: Dynamic tenant resolution from JWT claims, PostgreSQL Row-Level Security (RLS), and tenant-scoped composite indexes.     |
+| **Ingestion Latency** | Synchronous PDF parsing locks HTTP server threads and leads to timeout failures on files > 10MB.        | **Asynchronous Staged Pipeline**: Direct upload to MinIO S3, non-blocking ingestion queued via RabbitMQ with Dead Letter Queue (DLQ) retry semantics. |
+| **Search Precision**  | Dense vector search alone struggles with domain acronyms, invoice numbers, and error codes.             | **Hybrid RRF Search**: Lexical full-text search combined with pgvector cosine distance, filtered strictly by tenant ID.                               |
+| **User Experience**   | Users wait 10+ seconds for batch LLM responses, leading to perceived system freezing.                   | **Real-Time SSE Streaming**: Token-by-token streaming via Server-Sent Events with heartbeat ping frames and auto-reconnection.                        |
+| **Cost Control**      | Runaway tenant queries exhaust corporate OpenAI token quotas.                                           | **Redis Token-Bucket Rate Limiter**: Enforces quota and rate limits per tenant subscription tier.                                                     |
 
 ---
 
@@ -85,24 +86,29 @@ flowchart TD
 ## 3. Quick Start in 3 Commands
 
 ### 1. Spin up Infrastructure (PostgreSQL 16 + pgvector, Redis, RabbitMQ, MinIO)
+
 ```bash
 docker compose -f docker/docker-compose.yml up -d
 ```
 
 ### 2. Build & Launch Backend Platform (Java 21 + Spring Boot 3)
+
 ```bash
 cd backend
 mvn clean spring-boot:run -pl app
 ```
-*API Swagger Documentation: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)*
+
+_API Swagger Documentation: [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)_
 
 ### 3. Launch Frontend Enterprise Workspace (React 18 + Vite)
+
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-*Access UI at: [http://localhost:3000](http://localhost:3000)*
+
+_Access UI at: [http://localhost:3000](http://localhost:3000)_
 
 ---
 
@@ -132,71 +138,76 @@ npm run dev
 
 ## 5. Environment Variables & Configuration
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `DB_HOST` | PostgreSQL Database Host | `localhost` |
-| `DB_PORT` | PostgreSQL Database Port | `5432` |
-| `DB_NAME` | Database Name | `saas_rag_db` |
-| `DB_USER` | PostgreSQL Username | `postgres` |
-| `DB_PASSWORD` | PostgreSQL Password | `postgrespassword` |
-| `REDIS_HOST` | Redis Server Host | `localhost` |
-| `REDIS_PORT` | Redis Server Port | `6379` |
-| `RABBITMQ_HOST` | RabbitMQ Broker Host | `localhost` |
-| `MINIO_ENDPOINT` | MinIO / S3 Object Storage API | `http://localhost:9000` |
-| `MINIO_ACCESS_KEY` | MinIO Access Key | `minioadmin` |
-| `MINIO_SECRET_KEY` | MinIO Secret Key | `minioadminpassword` |
-| `OPENAI_API_KEY` | OpenAI API Key for Embeddings/RAG | `demo-key` |
+| Variable           | Description                       | Default                 |
+| :----------------- | :-------------------------------- | :---------------------- |
+| `DB_HOST`          | PostgreSQL Database Host          | `localhost`             |
+| `DB_PORT`          | PostgreSQL Database Port          | `5432`                  |
+| `DB_NAME`          | Database Name                     | `saas_rag_db`           |
+| `DB_USER`          | PostgreSQL Username               | `postgres`              |
+| `DB_PASSWORD`      | PostgreSQL Password               | `postgrespassword`      |
+| `REDIS_HOST`       | Redis Server Host                 | `localhost`             |
+| `REDIS_PORT`       | Redis Server Port                 | `6379`                  |
+| `RABBITMQ_HOST`    | RabbitMQ Broker Host              | `localhost`             |
+| `MINIO_ENDPOINT`   | MinIO / S3 Object Storage API     | `http://localhost:9000` |
+| `MINIO_ACCESS_KEY` | MinIO Access Key                  | `minioadmin`            |
+| `MINIO_SECRET_KEY` | MinIO Secret Key                  | `minioadminpassword`    |
+| `OPENAI_API_KEY`   | OpenAI API Key for Embeddings/RAG | `demo-key`              |
 
 ---
 
 ## 6. Core REST & SSE API Endpoints
 
-| Method | Endpoint | Description | Auth / Scope |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/v1/tenants/register` | Provision new tenant organization | Public |
-| `POST` | `/api/v1/auth/login` | Authenticate tenant user & obtain JWT | Public |
-| `POST` | `/api/v1/auth/register` | Register new user within tenant | Public |
-| `GET` | `/api/v1/auth/me` | Fetch active user session & tenant ID | `Bearer JWT` |
-| `GET` | `/api/v1/tenants/current` | Retrieve storage quota and tier usage | `Bearer JWT` |
-| `POST` | `/api/v1/documents` | Upload document to MinIO & queue ingestion | `ROLE_ADMIN`, `ROLE_EDITOR` |
-| `GET` | `/api/v1/documents` | List all documents belonging to tenant | `All Roles` |
-| `DELETE`| `/api/v1/documents/{id}`| Purge document, MinIO file & vector chunks| `ROLE_ADMIN` |
-| `POST` | `/api/v1/chat/stream` | **Real-Time SSE Stream** answering from doc chunks | `All Roles` |
-| `POST` | `/api/v1/chat/query` | Standard synchronous REST RAG query | `All Roles` |
-| `GET` | `/api/v1/chat/sessions` | Fetch multi-turn conversation sessions | `All Roles` |
+| Method   | Endpoint                   | Description                                        | Auth / Scope                |
+| :------- | :------------------------- | :------------------------------------------------- | :-------------------------- |
+| `POST`   | `/api/v1/tenants/register` | Provision new tenant organization                  | Public                      |
+| `POST`   | `/api/v1/auth/login`       | Authenticate tenant user & obtain JWT              | Public                      |
+| `POST`   | `/api/v1/auth/register`    | Register new user within tenant                    | Public                      |
+| `GET`    | `/api/v1/auth/me`          | Fetch active user session & tenant ID              | `Bearer JWT`                |
+| `GET`    | `/api/v1/tenants/current`  | Retrieve storage quota and tier usage              | `Bearer JWT`                |
+| `POST`   | `/api/v1/documents`        | Upload document to MinIO & queue ingestion         | `ROLE_ADMIN`, `ROLE_EDITOR` |
+| `GET`    | `/api/v1/documents`        | List all documents belonging to tenant             | `All Roles`                 |
+| `DELETE` | `/api/v1/documents/{id}`   | Purge document, MinIO file & vector chunks         | `ROLE_ADMIN`                |
+| `POST`   | `/api/v1/chat/stream`      | **Real-Time SSE Stream** answering from doc chunks | `All Roles`                 |
+| `POST`   | `/api/v1/chat/query`       | Standard synchronous REST RAG query                | `All Roles`                 |
+| `GET`    | `/api/v1/chat/sessions`    | Fetch multi-turn conversation sessions             | `All Roles`                 |
 
 ---
 
 ## 7. Troubleshooting Playbook
 
 ### 1. `TenantContext` Missing or `IllegalStateException` in Async Task
-* **Symptom**: Background threads throw `No active tenant context found for current operation`.
-* **Fix**: Ensure the async executor uses `TenantTaskDecorator` (configured in `com.enterprise.saas.config.AsyncConfig`). For RabbitMQ listeners, ensure `TenantContext.setTenantId(message.tenantId())` is called in `try-finally`.
+
+- **Symptom**: Background threads throw `No active tenant context found for current operation`.
+- **Fix**: Ensure the async executor uses `TenantTaskDecorator` (configured in `com.enterprise.saas.config.AsyncConfig`). For RabbitMQ listeners, ensure `TenantContext.setTenantId(message.tenantId())` is called in `try-finally`.
 
 ### 2. RabbitMQ Connection Refused on Startup
-* **Symptom**: `BrokerUnreachableException: None of the specified endpoints were reachable`.
-* **Fix**: Run `docker compose -f docker/docker-compose.yml up -d rabbitmq` and wait 10 seconds for the healthcheck to pass before starting the backend.
+
+- **Symptom**: `BrokerUnreachableException: None of the specified endpoints were reachable`.
+- **Fix**: Run `docker compose -f docker/docker-compose.yml up -d rabbitmq` and wait 10 seconds for the healthcheck to pass before starting the backend.
 
 ### 3. MinIO Bucket Not Found
-* **Symptom**: `io.minio.errors.ErrorResponseException: The specified bucket does not exist`.
-* **Fix**: The container `saas-minio-init` automatically creates the bucket `saas-documents`. Alternatively, run:
+
+- **Symptom**: `io.minio.errors.ErrorResponseException: The specified bucket does not exist`.
+- **Fix**: The container `saas-minio-init` automatically creates the bucket `saas-documents`. Alternatively, run:
   ```bash
   docker exec -it saas-minio mc mb local/saas-documents
   ```
 
 ### 4. SSE Chat Stream Disconnects After 30 Seconds
-* **Symptom**: Client proxy closes idle SSE HTTP stream.
-* **Fix**: The backend emits `: ping` comments every 15 seconds to keep the socket alive. Ensure reverse proxies (Nginx/Cloudflare) have `proxy_read_timeout 300s;` and `proxy_buffering off;`.
+
+- **Symptom**: Client proxy closes idle SSE HTTP stream.
+- **Fix**: The backend emits `: ping` comments every 15 seconds to keep the socket alive. Ensure reverse proxies (Nginx/Cloudflare) have `proxy_read_timeout 300s;` and `proxy_buffering off;`.
 
 ### 5. PostgreSQL pgvector Extension Missing
-* **Symptom**: `ERROR: type "vector" does not exist`.
-* **Fix**: Ensure you are running the `pgvector/pgvector:pg16` Docker image, which preinstalls the extension. Execute `CREATE EXTENSION IF NOT EXISTS vector;` if running against an external PostgreSQL instance.
+
+- **Symptom**: `ERROR: type "vector" does not exist`.
+- **Fix**: Ensure you are running the `pgvector/pgvector:pg16` Docker image, which preinstalls the extension. Execute `CREATE EXTENSION IF NOT EXISTS vector;` if running against an external PostgreSQL instance.
 
 ---
 
 ## 8. GitHub Repository Showcase Metadata
 
-* **About Description**:
-  > *Enterprise-grade Multi-Tenant B2B SaaS platform & RAG assistant built with Java 21, Spring Boot 3, Spring AI, PostgreSQL (pgvector), Redis, RabbitMQ, and React 18 TypeScript with shadcn/ui. Features tenant isolation, async document ingestion pipelines, hybrid vector search, and real-time SSE streaming.*
-* **Repository Topics**:
+- **About Description**:
+  > _Enterprise-grade Multi-Tenant B2B SaaS platform & RAG assistant built with Java 21, Spring Boot 3, Spring AI, PostgreSQL (pgvector), Redis, RabbitMQ, and React 18 TypeScript with shadcn/ui. Features tenant isolation, async document ingestion pipelines, hybrid vector search, and real-time SSE streaming._
+- **Repository Topics**:
   `multi-tenancy`, `saas`, `spring-boot-3`, `spring-ai`, `java-21`, `pgvector`, `postgresql`, `rag`, `rabbitmq`, `redis`, `minio`, `react`, `typescript`, `shadcn-ui`, `tailwind-css`, `server-sent-events`, `enterprise-software`, `modular-monolith`, `quartz-scheduler`.

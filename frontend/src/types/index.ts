@@ -50,3 +50,4 @@ export interface ChatMessage {
   citations?: Citation[];
   timestamp: string;
 }
+

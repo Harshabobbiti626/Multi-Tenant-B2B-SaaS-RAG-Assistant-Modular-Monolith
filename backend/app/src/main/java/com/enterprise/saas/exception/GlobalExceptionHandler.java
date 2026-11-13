@@ -21,7 +21,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ProblemDetail handleValidationExceptions(MethodArgumentNotValidException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, "Validation failed for request arguments");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST,
+                "Validation failed for request arguments");
         problem.setTitle("Validation Error");
         problem.setType(URI.create("https://enterprise.saas/errors/validation-error"));
         problem.setProperty("timestamp", Instant.now());
@@ -45,7 +46,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(AccessDeniedException.class)
     public ProblemDetail handleAccessDenied(AccessDeniedException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, "Access denied: insufficient tenant permissions");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN,
+                "Access denied: insufficient tenant permissions");
         problem.setTitle("Forbidden");
         problem.setType(URI.create("https://enterprise.saas/errors/forbidden"));
         problem.setProperty("timestamp", Instant.now());
@@ -81,7 +83,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(MaxUploadSizeExceededException.class)
     public ProblemDetail handleMaxUploadSize(MaxUploadSizeExceededException ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.PAYLOAD_TOO_LARGE, "Uploaded file exceeds maximum allowed limit");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.PAYLOAD_TOO_LARGE,
+                "Uploaded file exceeds maximum allowed limit");
         problem.setTitle("File Too Large");
         problem.setType(URI.create("https://enterprise.saas/errors/payload-too-large"));
         problem.setProperty("timestamp", Instant.now());
@@ -90,7 +93,8 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleGenericException(Exception ex) {
-        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR, "An internal server error occurred");
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.INTERNAL_SERVER_ERROR,
+                "An internal server error occurred");
         problem.setTitle("Internal Server Error");
         problem.setType(URI.create("https://enterprise.saas/errors/internal-error"));
         problem.setProperty("timestamp", Instant.now());

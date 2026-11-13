@@ -9,3 +9,4 @@ public record ChatQueryRequest(
     @NotBlank(message = "Message query cannot be empty")
     String query
 ) {}
+

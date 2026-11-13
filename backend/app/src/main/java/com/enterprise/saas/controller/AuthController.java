@@ -43,7 +43,6 @@ public class AuthController {
                 "userId", principal.getId(),
                 "tenantId", principal.getTenantId(),
                 "email", principal.getEmail(),
-                "role", principal.getRole()
-        ));
+                "role", principal.getRole()));
     }
 }

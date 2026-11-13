@@ -12,3 +12,4 @@ public record AuthResponse(
     String lastName,
     UserRole role
 ) {}
+

@@ -15,3 +15,4 @@ public class MinIOProperties {
     private String secretKey = "minioadminpassword";
     private String bucketName = "saas-documents";
 }
+
