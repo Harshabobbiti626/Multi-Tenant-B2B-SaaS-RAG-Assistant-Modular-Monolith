@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useAuthStore } from '../store/useAuthStore';
 import { X, Building2, Lock, Mail, UserCheck } from 'lucide-react';
 import { UserRole } from '../types';
+import { apiUrl } from '../lib/api';
 
 interface AuthModalProps {
   isOpen: boolean;
@@ -30,10 +31,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       let resolvedTenantId: string;
 
       // 1. Resolve or create tenant
-      let tenantRes = await fetch(`/api/v1/tenants/${tenantSlug}`);
+      let tenantRes = await fetch(apiUrl(`/api/v1/tenants/${tenantSlug}`));
       if (!tenantRes.ok) {
         // Register tenant if not found
-        const createTenantRes = await fetch('/api/v1/tenants/register', {
+        const createTenantRes = await fetch(apiUrl('/api/v1/tenants/register'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -54,7 +55,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       }
 
       // 2. Register or Login User
-      let authEndpoint = isRegister ? '/api/v1/auth/register' : '/api/v1/auth/login';
+      let authEndpoint = isRegister ? apiUrl('/api/v1/auth/register') : apiUrl('/api/v1/auth/login');
       let payload = isRegister
         ? { tenantId: resolvedTenantId, email, password, role, firstName: 'Enterprise', lastName: 'User' }
         : { tenantId: resolvedTenantId, email, password };
@@ -68,7 +69,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ isOpen, onClose }) => {
       if (!authRes.ok) {
         if (!isRegister) {
           // If login fails, try registering the initial admin user automatically
-          const regRes = await fetch('/api/v1/auth/register', {
+          const regRes = await fetch(apiUrl('/api/v1/auth/register'), {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({

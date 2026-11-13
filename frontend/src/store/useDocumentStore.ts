@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { DocumentItem } from '../types';
+import { apiUrl } from '../lib/api';
 
 interface DocumentState {
   documents: DocumentItem[];
@@ -18,7 +19,7 @@ export const useDocumentStore = create<DocumentState>((set, get) => ({
   fetchDocuments: async (token: string, tenantId: string) => {
     set({ isLoading: true, error: null });
     try {
-      const response = await fetch('/api/v1/documents', {
+      const response = await fetch(apiUrl('/api/v1/documents'), {
         headers: {
           Authorization: `Bearer ${token}`,
           'X-Tenant-ID': tenantId,
@@ -39,7 +40,7 @@ export const useDocumentStore = create<DocumentState>((set, get) => ({
       formData.append('file', file);
       if (title) formData.append('title', title);
 
-      const response = await fetch('/api/v1/documents', {
+      const response = await fetch(apiUrl('/api/v1/documents'), {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${token}`,
@@ -63,7 +64,7 @@ export const useDocumentStore = create<DocumentState>((set, get) => ({
 
   deleteDocument: async (token: string, tenantId: string, id: string) => {
     try {
-      const response = await fetch(`/api/v1/documents/${id}`, {
+      const response = await fetch(apiUrl(`/api/v1/documents/${id}`), {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${token}`,

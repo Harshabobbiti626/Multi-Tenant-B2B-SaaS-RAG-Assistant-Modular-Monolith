@@ -42,6 +42,9 @@ class RagServiceUnitTest {
     @Mock
     private TenantRateLimiter rateLimiter;
 
+    @Mock
+    private java.util.concurrent.Executor ragStreamExecutor;
+
     @InjectMocks
     private RagServiceImpl ragService;
 

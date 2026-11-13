@@ -15,6 +15,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -23,17 +24,31 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.concurrent.Executor;
 import java.util.stream.Collectors;
 
 @Slf4j
 @Service
-@RequiredArgsConstructor
 public class RagServiceImpl implements RagService {
 
     private final ChatSessionRepository sessionRepository;
     private final ChatMessageRepository messageRepository;
     private final HybridSearchRepository searchRepository;
     private final TenantRateLimiter rateLimiter;
+    private final Executor ragStreamExecutor;
+
+    public RagServiceImpl(
+            ChatSessionRepository sessionRepository,
+            ChatMessageRepository messageRepository,
+            HybridSearchRepository searchRepository,
+            TenantRateLimiter rateLimiter,
+            @Qualifier("ragStreamExecutor") Executor ragStreamExecutor) {
+        this.sessionRepository = sessionRepository;
+        this.messageRepository = messageRepository;
+        this.searchRepository = searchRepository;
+        this.rateLimiter = rateLimiter;
+        this.ragStreamExecutor = ragStreamExecutor;
+    }
 
     @Autowired(required = false)
     private ChatClient.Builder chatClientBuilder;
@@ -142,8 +157,8 @@ public class RagServiceImpl implements RagService {
             return;
         }
 
-        // Stream tokens
-        new Thread(() -> {
+        // Stream tokens using bounded, tenant-aware async executor
+        ragStreamExecutor.execute(() -> {
             try {
                 TenantContext.setTenantId(tenantId);
                 StringBuilder fullResponse = new StringBuilder();
@@ -204,7 +219,7 @@ public class RagServiceImpl implements RagService {
             } finally {
                 TenantContext.clear();
             }
-        }).start();
+        });
     }
 
     private void sendToken(SseEmitter emitter, String token) {
