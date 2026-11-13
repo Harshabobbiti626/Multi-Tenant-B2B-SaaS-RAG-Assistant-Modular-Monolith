@@ -49,8 +49,7 @@ public class AuthServiceImpl implements AuthService {
                 user.getId(),
                 user.getTenantId(),
                 user.getEmail(),
-                user.getRole().name()
-        );
+                user.getRole().name());
 
         return new AuthResponse(
                 token,
@@ -59,8 +58,7 @@ public class AuthServiceImpl implements AuthService {
                 user.getEmail(),
                 user.getFirstName(),
                 user.getLastName(),
-                user.getRole()
-        );
+                user.getRole());
     }
 
     @Override
@@ -87,14 +85,14 @@ public class AuthServiceImpl implements AuthService {
                 .build();
 
         User saved = userRepository.save(user);
-        log.info("Registered user {} with role {} for tenant {}", saved.getEmail(), saved.getRole(), saved.getTenantId());
+        log.info("Registered user {} with role {} for tenant {}", saved.getEmail(), saved.getRole(),
+                saved.getTenantId());
 
         String token = jwtTokenProvider.generateToken(
                 saved.getId(),
                 saved.getTenantId(),
                 saved.getEmail(),
-                saved.getRole().name()
-        );
+                saved.getRole().name());
 
         return new AuthResponse(
                 token,
@@ -103,8 +101,6 @@ public class AuthServiceImpl implements AuthService {
                 saved.getEmail(),
                 saved.getFirstName(),
                 saved.getLastName(),
-                saved.getRole()
-        );
+                saved.getRole());
     }
 }
-

@@ -10,7 +10,7 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "users", schema = "app", indexes = {
-    @Index(name = "idx_users_tenant_email", columnList = "tenant_id, email", unique = true)
+        @Index(name = "idx_users_tenant_email", columnList = "tenant_id, email", unique = true)
 })
 @Getter
 @Setter
@@ -56,4 +56,3 @@ public class User {
     @Column(name = "updated_at")
     private Instant updatedAt;
 }
-

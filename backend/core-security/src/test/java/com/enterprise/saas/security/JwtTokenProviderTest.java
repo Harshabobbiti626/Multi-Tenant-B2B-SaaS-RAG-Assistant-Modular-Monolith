@@ -43,4 +43,3 @@ class JwtTokenProviderTest {
         assertThat(tokenProvider.validateToken("invalid.token.payload")).isFalse();
     }
 }
-

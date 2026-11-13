@@ -19,4 +19,3 @@ public interface UserRepository extends JpaRepository<User, UUID> {
 
     List<User> findAllByTenantId(UUID tenantId);
 }
-

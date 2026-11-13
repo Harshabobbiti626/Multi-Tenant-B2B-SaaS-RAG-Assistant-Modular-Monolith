@@ -5,7 +5,8 @@ import java.util.UUID;
 
 /**
  * ThreadLocal context holder for active tenant isolation.
- * Automatically cleared at request lifecycle termination to prevent thread contamination.
+ * Automatically cleared at request lifecycle termination to prevent thread
+ * contamination.
  */
 public final class TenantContext {
 
@@ -24,12 +25,11 @@ public final class TenantContext {
     }
 
     public static UUID getRequiredTenantId() {
-        return getTenantId().orElseThrow(() -> 
-            new IllegalStateException("No active tenant context found for current operation"));
+        return getTenantId()
+                .orElseThrow(() -> new IllegalStateException("No active tenant context found for current operation"));
     }
 
     public static void clear() {
         CURRENT_TENANT.remove();
     }
 }
-

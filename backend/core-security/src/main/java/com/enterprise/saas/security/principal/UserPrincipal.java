@@ -39,8 +39,7 @@ public class UserPrincipal implements UserDetails {
                 user.getEmail(),
                 user.getPasswordHash(),
                 user.getRole(),
-                user.getEnabled()
-        );
+                user.getEnabled());
     }
 
     @Override
@@ -78,4 +77,3 @@ public class UserPrincipal implements UserDetails {
         return enabled;
     }
 }
-

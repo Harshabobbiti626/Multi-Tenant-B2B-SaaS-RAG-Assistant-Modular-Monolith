@@ -5,4 +5,3 @@ public enum UserRole {
     ROLE_EDITOR,
     ROLE_VIEWER
 }
-
