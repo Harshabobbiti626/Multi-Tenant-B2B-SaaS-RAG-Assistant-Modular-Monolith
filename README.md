@@ -4,7 +4,7 @@
 
 [![CI Quality Gate](https://github.com/Harshabobbiti626/Multi-Tenant-B2B-SaaS-RAG-Assistant-Modular-Monolith/actions/workflows/ci.yml/badge.svg)](https://github.com/Harshabobbiti626/Multi-Tenant-B2B-SaaS-RAG-Assistant-Modular-Monolith/actions/workflows/ci.yml)
 [![Java 21 LTS](https://img.shields.io/badge/Java-21%20LTS-orange.svg)](https://adoptium.net)
-[![Spring Boot 3.3.4](https://img.shields.io/badge/Spring%20Boot-3.3.4-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Spring Boot 3.3.6](https://img.shields.io/badge/Spring%20Boot-3.3.6-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![Spring AI](https://img.shields.io/badge/Spring%20AI-1.0.0--M2-blue.svg)](https://spring.io/projects/spring-ai)
 [![PostgreSQL pgvector](https://img.shields.io/badge/PostgreSQL-16%20%2B%20pgvector-blue.svg)](https://github.com/pgvector/pgvector)
 [![React 18 TypeScript](https://img.shields.io/badge/Frontend-React%2018%20%2B%20TS%20%2B%20Tailwind-61dafb.svg)](https://react.dev)
@@ -109,6 +109,13 @@ npm run dev
 ```
 
 _Access UI at: [http://localhost:3000](http://localhost:3000)_
+
+### Seeded Enterprise Accounts (Flyway V2 Seed)
+| Tenant Slug | Organization | Role | Email | Password |
+| :--- | :--- | :--- | :--- | :--- |
+| `acme-corp` | Acme Corporation | `ADMIN` | `admin@acme.com` | `Password123!` |
+| `acme-corp` | Acme Corporation | `EDITOR` | `analyst@acme.com` | `Password123!` |
+| `globex` | Globex International | `ADMIN` | `admin@globex.com` | `Password123!` |
 
 ---
 
