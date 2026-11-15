@@ -36,3 +36,4 @@ logging:
     org.postgresql: WARN
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [Tenant:%X{tenantId:-SYSTEM}] %logger{36} - %msg%n"
+

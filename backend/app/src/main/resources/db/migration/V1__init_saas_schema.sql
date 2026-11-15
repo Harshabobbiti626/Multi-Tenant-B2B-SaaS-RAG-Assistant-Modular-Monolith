@@ -160,3 +160,4 @@ CREATE POLICY tenant_isolation_messages ON app.chat_messages
         OR current_setting('app.current_tenant_id', true) = '' 
         OR tenant_id = current_setting('app.current_tenant_id', true)::uuid
     );
+

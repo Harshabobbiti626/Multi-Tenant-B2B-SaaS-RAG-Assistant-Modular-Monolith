@@ -24,3 +24,4 @@ public class RagAsyncConfig {
         return executor;
     }
 }
+
